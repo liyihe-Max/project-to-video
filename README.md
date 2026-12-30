@@ -16,7 +16,7 @@
 
 https://github.com/user-attachments/assets/f4668a59-f1ec-4740-ae61-933333d9915a
 
-想下载原画质 MP4（1600×900 · 30fps · 83.4MB）到本地看：[下载原画完整版 lingxi-rag-full-hd.mp4](https://github.com/liyihe-Max/lingxi-rag-demo-video/releases/download/v1.0/lingxi-rag-full-hd.mp4)。
+想下载原画质 MP4（1600×900 · 30fps · 83.4MB）到本地看：[下载原画完整版 lingxi-rag-full-hd.mp4](https://github.com/liyihe-Max/project-to-video/releases/download/v1.0/lingxi-rag-full-hd.mp4)。
 
 样片章节时间戳（拖动进度条直达）：
 
@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/f4668a59-f1ec-4740-ae61-933333d9915a
 把下面这段话发给对方的 **WorkBuddy**（或任意编程 AI），**把最后两处的尖括号换成你自己的项目路径和网址**即可：
 
 ```text
-请帮我给项目生成一条完整的演示视频。先通过 GitHub API（https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/zipball/main）或 git clone 获取公开仓库 https://github.com/liyihe-Max/lingxi-rag-demo-video ，阅读里面的 PROMPT.md 文件，并严格按 PROMPT.md 的流程在本地执行。我的项目代码文件夹是：<填代码文件夹本地路径>，项目运行浏览器地址是：<填运行访问网址，如 http://localhost:5173>。如果网站需要登录，请向我询问账号密码。
+请帮我给项目生成一条完整的演示视频。先通过 GitHub API（https://api.github.com/repos/liyihe-Max/project-to-video/zipball/main）或 git clone 获取公开仓库 https://github.com/liyihe-Max/project-to-video ，阅读里面的 PROMPT.md 文件，并严格按 PROMPT.md 的流程在本地执行。我的项目代码文件夹是：<填代码文件夹本地路径>，项目运行浏览器地址是：<填运行访问网址，如 http://localhost:5173>。如果网站需要登录，请向我询问账号密码。
 ```
 
 也可以打开 **[PROMPT.md](PROMPT.md)**，把里面的「提示词正文」复制给 AI，再把你项目的代码路径和运行地址告诉它。

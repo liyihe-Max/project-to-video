@@ -11,7 +11,7 @@
 
 直接把这段话发给对方的 WorkBuddy（把尖括号换成自己的信息）：
 
-> 请帮我给项目生成一条完整的演示视频。先通过 GitHub API（https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/zipball/main）或 git clone 获取公开仓库 https://github.com/liyihe-Max/lingxi-rag-demo-video ，阅读里面的 PROMPT.md 文件并严格按里面的流程在本地执行。我的项目代码文件夹是：`<填代码文件夹本地路径>`，项目运行浏览器地址是：`<填运行访问网址>`。如果网站需要登录，请向我询问账号密码。
+> 请帮我给项目生成一条完整的演示视频。先通过 GitHub API（https://api.github.com/repos/liyihe-Max/project-to-video/zipball/main）或 git clone 获取公开仓库 https://github.com/liyihe-Max/project-to-video ，阅读里面的 PROMPT.md 文件并严格按里面的流程在本地执行。我的项目代码文件夹是：`<填代码文件夹本地路径>`，项目运行浏览器地址是：`<填运行访问网址>`。如果网站需要登录，请向我询问账号密码。
 
 也可以直接复制下面整段「提示词正文」，再附上自己的代码文件夹路径和运行网址。
 
@@ -32,8 +32,8 @@
 
 # 一、两个仓库来源（公开）
 1. 样板与提示词仓库（本仓库）：
-   - 网页：https://github.com/liyihe-Max/lingxi-rag-demo-video
-   - API：https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video
+   - 网页：https://github.com/liyihe-Max/project-to-video
+   - API：https://api.github.com/repos/liyihe-Max/project-to-video
 2. 开源视频生成引擎 AiEmcee（Apache-2.0）：
    - GitHub：https://github.com/mrigankad/AiEmcee
    - API：https://api.github.com/repos/mrigankad/AiEmcee
@@ -43,7 +43,7 @@
    优先用 GitHub API 下载整包 ZIP（不走 raw.githubusercontent.com 域名，兼容性最好）：
 
    import os, urllib.request, zipfile, io
-   url = "https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/zipball/main"
+   url = "https://api.github.com/repos/liyihe-Max/project-to-video/zipball/main"
    req = urllib.request.Request(url, headers={"User-Agent": "WorkBuddy-Agent", "Accept": "application/vnd.github+json"})
    with urllib.request.urlopen(req, timeout=120) as r:
        data = r.read()
@@ -51,7 +51,7 @@
        z.extractall("样板下载目录")
    print("下载字节数：", len(data))
 
-   解压后里面第一层目录里的 projects/lingxi-rag 就是完整的 9 镜样板工程；也可以用 git clone --depth 1 https://github.com/liyihe-Max/lingxi-rag-demo-video.git 代替。
+   解压后里面第一层目录里的 projects/lingxi-rag 就是完整的 9 镜样板工程；也可以用 git clone --depth 1 https://github.com/liyihe-Max/project-to-video.git 代替。
 
 2. 获取 AiEmcee 引擎（若本机已有 AiEmcee 可复用，先确认目录存在）：
    - git clone --depth 1 https://github.com/mrigankad/AiEmcee.git （git 不通时用 https://api.github.com/repos/mrigankad/AiEmcee/zipball 下载 zip 解压）。
