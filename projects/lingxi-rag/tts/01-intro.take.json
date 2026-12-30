@@ -1,0 +1,1 @@
+{"v":2,"text":"灵犀 RAG，公司内部的智能知识库。[beat]资料交给它，直接提问就能出答案，数据不出内网。","voice":"zh-CN-XiaoxiaoNeural","rate":"+4%","pitch":"+0Hz","volume":"+0%","intent":"hook","preset":{"rate":"-2%","pitch":"+3Hz"},"contour":{"open":{"pitch":"+2Hz"},"land":{"rate":"-3%","pitch":"-3Hz"},"question":{"pitch":"+4Hz"}},"pauses":{"sentence":0.22,"beat":0.28},"master":{"warmth":2,"presence":3}}
