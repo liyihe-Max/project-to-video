@@ -1,54 +1,70 @@
 # 中文使用手册（人看版）
 
-本仓库用于展示「灵犀 RAG」演示视频成果，并提供完整的录片工程文件，方便任何人配合 **WorkBuddy AI** 在本地查看、重合成或二创演示视频。
+本工具包的作用：**根据一个项目的代码文件夹和运行浏览器地址，让 WorkBuddy AI 自动生成一条完整的项目演示视频**（中文配音 + 字幕 + 圆球主播 + 局部放大标注 + 背景音效）。
 
-## 一、三种使用方式速查
+## 一、输入与输出是什么？
 
-| 我想做什么 | 怎么做 | 是否需要跑网站 | 预计耗时 |
-|---|---|---|---|
-| 看视频 / 把视频存到本地 | 直接看 `README.md` 里的内嵌播放器，或下载 Release `v1.0` 里的 MP4 | 不需要 | 几秒到 1 分钟 |
-| 改字幕/放大框/背景乐后重新出片 | 把 `PROMPT.md` 里的提示词发给 WorkBuddy，选**模式 2**（或手动按下面第三节跑命令） | **不需要**（用自带 `raw/` 原始录屏） | 约 2~3 分钟合成 |
-| 给我的系统录一条同款视频 | 发给 WorkBuddy 选**模式 3**，告诉 AI 你的网站地址、账号与亮点 | 需要你的网站在本机可访问 | 取决于模块数量 |
+- **你需要提供**：
+  1. **项目代码文件夹**：本地源码所在目录（AI 靠读代码摸清项目有哪些页面、菜单、按钮和亮点）。
+  2. **项目运行的浏览器地址**：项目跑起来后的访问网址（例如 `http://localhost:5173` 或 `http://192.168.x.x:8400`）。
+  3. （视情况）**登录账号和密码**：如果网站需要登录才能看到核心功能，AI 会向你问账号密码。
+- **最终得到**：一条 MP4 演示视频文件（默认 1600×900），保存在本机 AiEmcee 目录下的 `projects/<你的项目名>/out/` 文件夹里。
 
-## 二、为什么对方 AI 拿到仓库就能跑？
+## 二、最省事的使用方法
 
-1. **目录已按 AiEmcee 规范摆好**：`projects/lingxi-rag/` 就是 AiEmcee 引擎要求的工程目录结构，AI 只需把它原样拷进 AiEmcee 的 `projects/` 文件夹即可，无需手工拼装。
-2. **素材自包含**：
-   - `raw/` 里 9 段 MP4 是已经录好的干净画面；
-   - `tts/` 里 9 段 MP3 是已经生成好的成品配音，`durations.json` 是精确到毫秒的时间表；
-   - `video.config.mjs` 记录了每一段镜头该在什么时候放大哪个框、配什么标签文案。
-   - 因此重出片时引擎只读这些本地文件，不依赖原始服务器的在线状态。
-3. **脚本已做安全净化**：上传副本的 `scenes.mjs` 和 `video.config.mjs` 默认地址改为本机 `http://127.0.0.1:8400`，登录密码只从环境变量 `LINGXI_PASS` 读取，不含内网 IP 和明文默认密码。
+打开仓库首页 `README.md`，复制里面「一键交给你的 WorkBuddy AI」的提示词块，把代码路径和网址改成你自己的，发给你电脑上的 WorkBuddy 即可。
 
-## 三、手动命令行速查（不通过 AI 也能自己跑）
+AI 会自动完成以下 6 步，不用你懂代码细节：
+1. **读代码懂项目**：分析你的源码路由、菜单和页面组件，提炼真实的功能亮点和演示模块顺序。
+2. **浏览器侦察**：打开你给的运行地址（需要登录就用你给的账号登录），截图确认真实按钮和输入框位置。
+3. **写分镜和旁白**：参考仓库里的样板工程，写出适合你项目的镜头脚本和讲解文案。
+4. **配音与录屏**：调用引擎生成中文语音和字幕时间轴，再用浏览器自动化像真人一样点击、输入、操作并录屏。
+5. **合成出片**：合成带配音、字幕、圆球和放大框的视频。
+6. **抽帧验收**：检查没有黑屏、字幕不折行、圆球正常，最后把本地视频路径交给你。
 
-前置要求：Node ≥ 20、ffmpeg 已加入 PATH；模式 2 无需 edge-tts，重录配音需 `pip install edge-tts`。
+## 三、样板工程文件说明（都在 `projects/lingxi-rag/` 下）
+
+仓库里保留了生成“灵犀 RAG 2 分 34 秒样片”时的真实工程，供 AI 照着改写成你项目的脚本，你也可以自己看：
+
+| 文件 / 目录 | 作用 |
+|---|---|
+| `narration.json` | 旁白文案，用 `[beat]` 控制停顿节奏（一句 10~18 个汉字字幕最漂亮） |
+| `scenes.mjs` | 浏览器自动化录屏脚本（演示了怎么免登录、怎么卡点、怎么快速填中文、怎么点复选框） |
+| `video.config.mjs` | 音色语速、圆球样式、字幕、背景音效，以及每个镜头放大框出现的时间与位置坐标 |
+| `tts/` | 样板片成品 MP3 配音、SRT 字幕、时长表 `durations.json` |
+| `raw/` | 样板的 9 段原始录屏画面（未加字幕与圆球） |
+
+## 四、使用前提与环境
+
+- 电脑装有 **WorkBuddy**，能联网下载 GitHub 上的开源引擎 [AiEmcee](https://github.com/mrigankad/AiEmcee)。
+- 基础工具：Node ≥ 20、ffmpeg（AI 会先运行自检命令 `doctor`，发现缺工具会告诉你并征得同意后安装）。
+- 配音工具：Python 包 `edge-tts`（免费调用微软语音接口，需要能连外网；`pip install edge-tts`）。
+- 项目本身已经在浏览器地址上正常运行（若没启动，AI 会读代码帮你启动或提示你怎么启动）。
+
+## 五、常见问题
+
+- **为什么要同时给代码文件夹和网址？**
+  光看运行网址只能看到当前一屏，不知道项目还有哪些深层菜单和隐藏功能；光看代码又不知道真实渲染出来按钮在哪、弹窗长什么样。两者结合，AI 才能既不漏掉亮点，又能准确点中页面元素。
+- **录出来的视频会不会乱点、破坏我的数据？**
+  提示词里写了严格纪律：默认不点真实删除或扣费按钮，演示弹窗一律点「取消」关闭，测试产生的临时会话等数据会清理。如果你的项目有特别敏感的页面，可以在给 AI 发提示词时加一句“不要碰某某菜单”。
+- **默认密码和内网地址安全吗？**
+  上传的样板脚本已经删掉了默认密码和内网固定 IP，密码只从运行时的环境变量 `LINGXI_PASS` 临时读取，不会写进任何文件。
+
+## 六、手动命令行速查（给想自己掌控命令的用户）
 
 ```bash
-# 1. 获取 AiEmcee 引擎
+# 1. 安装 AiEmcee
 git clone --depth 1 https://github.com/mrigankad/AiEmcee.git
 cd AiEmcee
 npm run setup
+pip install edge-tts
 
-# 2. 把本仓库 projects/lingxi-rag 整个拷入 AiEmcee/projects/ 下
-# （Windows 终端可用 Copy-Item -Recurse，Linux/macOS 用 cp -r）
+# 2. 参照本仓库 projects/lingxi-rag 新建自己的工程目录 projects/my-app
+# （务必放在 AiEmcee 的 projects/ 下一级，保持 video.config.mjs 里的相对导入有效）
 
-# 3. 自检 + 直接合成（无需重录画面）
-node bin/aiemcee.mjs doctor --project projects/lingxi-rag
-node bin/aiemcee.mjs compose --project projects/lingxi-rag --fast
-# 输出：projects/lingxi-rag/out/lingxi-rag-full-demo.mp4
-
-# 4. 若要重录灵犀画面，先设置环境变量再 capture（Bash 写法示例）
-export BASE_URL="http://127.0.0.1:8400"
-export LINGXI_USER="admin"
-export LINGXI_PASS="你的密码"
-node bin/aiemcee.mjs capture --project projects/lingxi-rag
-node bin/aiemcee.mjs compose --project projects/lingxi-rag
+# 3. 自检 -> 配音 -> 录屏 -> 合成（--fast 快速预览，满意后去掉 --fast 出高清母版）
+node bin/aiemcee.mjs doctor --project projects/my-app
+node bin/aiemcee.mjs narrate --project projects/my-app
+node bin/aiemcee.mjs capture --project projects/my-app
+node bin/aiemcee.mjs compose --project projects/my-app --fast
 ```
-
-## 四、常见问题
-
-- **提示找不到 `../../scripts/lib/defaults.mjs`**：把 `projects/lingxi-rag` 整个拷到了错误层级（比如直接放在仓库根目录）。必须位于 `<AiEmcee>/projects/lingxi-rag/video.config.mjs`。
-- **录屏时动作比说话慢、对不上**：高负载下慢速逐字输入和多次长距离鼠标移动会膨胀耗时。项目脚本已使用 `clk.until` 绝对时间卡点、快速光标滑入与 `fill()` 输入，自定义镜头时建议沿用这套辅助函数（参考 `scenes.mjs` 中的实现）。
-- **放大特效弹出后字幕和圆球不见了**：不是渲染丢了，是触发了圆球避让（放大框右下角伸进了右下角保留区）。把 `focus` 框的 `y + h` 调到 `0.73` 以内即可。
-- **只改了部分文案不想重录全部配音**：可以用 `scripts/gen-tts-zero-delete.mjs`（设置环境变量 `AIEMCEE_HOME` 指向 AiEmcee 目录、`PROJECT_DIR` 指向工程目录后运行 `node scripts/gen-tts-zero-delete.mjs`），它复用引擎的语音切分与主链路处理参数，不会批量删除中间文件。

@@ -1,41 +1,46 @@
-# PROMPT · 给 WorkBuddy AI 的使用与复刻提示词
+# PROMPT · 给任意项目自动生成完整演示视频（给 WorkBuddy AI 用）
 
-## 人类怎么用最省事？（两种方式任选）
+## 这个工具是干什么的？
 
-- **方式 A（最省事，推荐）**：直接把这句话发给你的 **WorkBuddy**（或任意编程 AI）：
+这是一个**给任意项目自动生成完整演示视频**的提示词与工程样板。
 
-  > 请阅读公开仓库 https://github.com/liyihe-Max/lingxi-rag-demo-video 根目录里的 `PROMPT.md` 文件（可用 GitHub API `https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/contents/PROMPT.md` 读取，或先克隆仓库），严格按照里面的提示词指引帮我在本地完成演示视频任务。开始前先问我选哪种模式。
+- **输入**：用户提供两样东西——① **项目代码文件夹**（本地源码目录）② **项目运行的浏览器地址**（项目已启动后的访问 URL）。
+- **输出**：一条完整的 MP4 演示视频（带中文配音、同步字幕、右下角圆球主播、局部放大标注框、背景音效），默认 1600×900 高清画面。
 
-- **方式 B**：打开下面的「提示词正文」，整段复制粘贴到 WorkBuddy 对话框发送。
+## 人类怎么发给 WorkBuddy？
+
+直接把这段话发给对方的 WorkBuddy（把尖括号换成自己的信息）：
+
+> 请帮我给项目生成一条完整的演示视频。先通过 GitHub API（https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/zipball/main）或 git clone 获取公开仓库 https://github.com/liyihe-Max/lingxi-rag-demo-video ，阅读里面的 PROMPT.md 文件并严格按里面的流程在本地执行。我的项目代码文件夹是：`<填代码文件夹本地路径>`，项目运行浏览器地址是：`<填运行访问网址>`。如果网站需要登录，请向我询问账号密码。
+
+也可以直接复制下面整段「提示词正文」，再附上自己的代码文件夹路径和运行网址。
 
 ---
 
 ## 提示词正文（复制以下全部内容给 AI）
 
 ````text
-你是我的「演示视频制作与工程复刻工程师」。现在请帮我在本地电脑（WorkBuddy 环境）完成「灵犀 RAG 演示视频」相关的下载、使用或制作任务。
+你是我的「AI 产品演示视频导演与制作工程师」。请在我的本机（WorkBuddy 环境）根据我提供的【项目代码文件夹】和【项目运行浏览器地址】，自动生成一条完整的项目演示视频（MP4，带中文配音、字幕、圆球主播、局部放大特效与背景音效）。
 
-# 一、两个固定来源（已公开，一般无需登录或令牌）
-1. 素材与工程仓库（GitHub 公开仓库）：
-   - 网页地址：https://github.com/liyihe-Max/lingxi-rag-demo-video
-   - API 地址：https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video
-   - 里面有：成片介绍页 README.md、9 镜录屏脚本 scenes.mjs、镜头配置 video.config.mjs、旁白文案 narration.json、成品配音与字幕 tts/、9 段原始录屏 raw/、配音补录脚本 scripts/、中文手册 docs/USER_GUIDE.md。
+# 零、输入检查（只缺什么问什么，严禁问“选哪种模式”）
+本工具的固定目标就是：根据项目代码 + 运行网址生成完整演示视频。不要问我想下载视频还是重合成还是录视频。
+开始前检查是否已拿到以下信息：
+1. 项目代码文件夹路径（本地源码目录）
+2. 项目运行的浏览器访问地址（URL）
+如果这两项有缺，直接问我补齐这两项即可；如果网站需要登录而我不知道账号密码，也一并问我登录账号和密码（告诉我密码只会放进本机环境变量，不会写进任何文件或上传）。
+若我已经在消息里给了代码路径和网址，直接开始下面的流水线，不要再问任何模式选择题。
+
+# 一、两个仓库来源（公开）
+1. 样板与提示词仓库（本仓库）：
+   - 网页：https://github.com/liyihe-Max/lingxi-rag-demo-video
+   - API：https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video
 2. 开源视频生成引擎 AiEmcee（Apache-2.0）：
    - GitHub：https://github.com/mrigankad/AiEmcee
    - API：https://api.github.com/repos/mrigankad/AiEmcee
 
-# 二、第一步先确认我要的模式（若我消息里已指定模式则直接执行，不要重复问）
-请问我选下面哪个模式（给出 1、2、3 简短选项让我回一个数字即可）：
-- 模式 1【直接下载现成视频到本地】：不装任何工具，最快拿到成片 MP4 视频文件并验证可播放。
-- 模式 2【本地重新合成 / 二次创作视频】：下载原始录屏 + 配音字幕 + 配置，在本地 AiEmcee 引擎上重新合成成片（无需录屏、无需连接灵犀服务器）；也可以改字幕样式/背景乐/放大框文案后再出片。
-- 模式 3【重录画面（原样重录或给我的网站录同款）】：在运行中的网站上用浏览器自动化重新录屏（可重录灵犀 RAG，也可给我自己的网站录一条同款风格视频）。
-
-# 三、通用下载与工具准备方法（下载仓库文件优先按以下顺序，避开网络坑）
-注意：部分网络环境下 raw.githubusercontent.com 无法访问，所以读取/下载本仓库文件不要依赖 raw 域名：
-
-【下载本仓库（lingxi-rag-demo-video）】按优先级尝试：
-1. 首选：通过 GitHub API 下载整包 ZIP（单请求、不走 raw 域名）：
-   用下面的 Python 标准库脚本下载并解压（无需安装第三方库，自动走系统代理）：
+# 二、准备样板工程与视频引擎
+1. 下载本样板仓库到我的工作目录下（例如当前工作区下的 video-kit/ 目录）：
+   优先用 GitHub API 下载整包 ZIP（不走 raw.githubusercontent.com 域名，兼容性最好）：
 
    import os, urllib.request, zipfile, io
    url = "https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/zipball/main"
@@ -43,95 +48,78 @@
    with urllib.request.urlopen(req, timeout=120) as r:
        data = r.read()
    with zipfile.ZipFile(io.BytesIO(data)) as z:
-       z.extractall("D:/lingxi-video-work")  # 可换成我指定的本地目录
-   print("解压完成，字节数：", len(data))
+       z.extractall("样板下载目录")
+   print("下载字节数：", len(data))
 
-2. 备选：git clone --depth 1 https://github.com/liyihe-Max/lingxi-rag-demo-video.git（如果 git 报代理或连接问题，换方式 1）。
-3. 若只需读单个文本文件：用 GET https://api.github.com/repos/liyihe-Max/lingxi-rag-demo-video/contents/<相对路径>?ref=main 返回的 base64 content 解码。
+   解压后里面第一层目录里的 projects/lingxi-rag 就是完整的 9 镜样板工程；也可以用 git clone --depth 1 https://github.com/liyihe-Max/lingxi-rag-demo-video.git 代替。
 
-【下载 AiEmcee 引擎】（仅模式 2、3 需要）：
-1. git clone --depth 1 https://github.com/mrigankad/AiEmcee.git （若 git 不通，同样用 https://api.github.com/repos/mrigankad/AiEmcee/zipball 下载 zip 解压）。
-2. 环境自检：确认 Node 版本 ≥ 20（node -v），ffmpeg 可用（ffmpeg -version，若缺则先帮我安装或告诉我安装方式并征得同意）。
-3. 在 AiEmcee 根目录执行 npm run setup（安装固定版本依赖和 Chromium 浏览器）。
-4. 把本仓库里的 projects/lingxi-rag 整个文件夹复制到 AiEmcee 仓库的 projects/lingxi-rag 下（形成 <AiEmcee>/projects/lingxi-rag/video.config.mjs 等结构）。
-   重要：必须保持 projects/lingxi-rag 这一层级，因为 video.config.mjs 内部使用相对路径 ../../scripts/lib/defaults.mjs 导入引擎模块，层级错了会报模块找不到！
-5. 自检：在 AiEmcee 根目录运行 node bin/aiemcee.mjs doctor --project projects/lingxi-rag ，根据 doctor 输出补齐缺失工具（如需 pip install edge-tts 等先告诉我）。
+2. 获取 AiEmcee 引擎（若本机已有 AiEmcee 可复用，先确认目录存在）：
+   - git clone --depth 1 https://github.com/mrigankad/AiEmcee.git （git 不通时用 https://api.github.com/repos/mrigankad/AiEmcee/zipball 下载 zip 解压）。
+   - 检查 Node ≥ 20（node -v）与 ffmpeg（ffmpeg -version）。缺什么先告诉我安装方式，征得同意后再装。
+   - 在 AiEmcee 根目录运行 npm run setup（安装固定依赖与 Chromium）。
 
-# 四、各模式具体执行流程与验收标准
+# 三、标准制作流水线（严格按 1→6 步顺序推进，每步验证后再往下）
 
-## 模式 1：直接下载现成视频到本地
-从我提供的直链下载（优先下载到我指定的目录；未指定则问我想存哪）：
-- 原画完整版（2 分 34 秒，83.4 MB，最高画质）：
-  https://github.com/liyihe-Max/lingxi-rag-demo-video/releases/download/v1.0/lingxi-rag-full-hd.mp4
-- 50 秒日常精简版（25.6 MB）：
-  https://github.com/liyihe-Max/lingxi-rag-demo-video/releases/download/v1.0/lingxi-rag-50s.mp4
-- 网页流畅版（9.3 MB，小体积秒播）：
-  https://github.com/liyihe-Max/lingxi-rag-demo-video/releases/download/v1.0/lingxi-rag-full-smooth.mp4
+## 第 1 步：读项目代码，理解项目（信息来源以代码为准，不许编造功能）
+阅读用户给的项目代码文件夹：
+- 看 package.json / pom.xml / requirements.txt / README 判断技术栈和启动方式；
+- 看路由配置（router）、侧边栏/顶部菜单配置、页面组件目录（pages/views），梳理出真实的页面清单、菜单名称、按钮文字、输入框标签和核心交互链路；
+- 提炼项目的核心定位与亮点（1 句话讲清楚它是什么、解决什么问题、比同类强在哪），挑出 5~9 个最值得演示的真实模块（建议结构：片头亮点 → 登录/进入 → 核心功能模块 1..N → 特色技术点 → 收尾）。只能写代码里真实存在的功能，绝不虚构界面或能力。
 
-执行要求：
-- 下载后核对文件字节大小与上表一致（三个精确字节数分别为 83454775、25614906、9337117）。
-- 若有 ffprobe，运行 ffprobe -v error -show_entries format=duration:stream=codec_name -of json <文件路径> 确认视频流 h264、音频流 aac 正常。
-- 最后把本地文件绝对路径告诉我，并询问是否直接打开播放。
+## 第 2 步：打开浏览器侦察运行态（用真实页面校准选择器）
+- 检查项目运行浏览器地址是否能正常打开（如无法访问，先帮用户排查本地服务是否启动，必要时按代码启动命令协助启动并征得用户同意）。
+- 用 Playwright 启动浏览器访问该 URL 做侦察（AI 自己写临时侦察脚本或用已装好的浏览器工具）：
+  - 若需要登录，用我提供的账号密码登录（通过环境变量传递），确认登录后工作台 URL 和界面结构；
+  - 逐个打开第 1 步选出的模块页面，截图并记录关键按钮、输入框、弹窗的真实 DOM 选择器（优先用语义定位如 getByText / getByRole / locator('label')，少写脆弱的长 CSS 层级路径）；
+  - 注意避开危险操作（不要真点删除、真实扣费跑分等不可逆按钮；演示弹窗看完点「取消」关闭；演示提问产生的临时数据能清理就清理干净）。
 
-## 模式 2：本地重合成 / 二次创作（不重录画面、无需灵犀服务器）
-此模式核心素材已随仓库提供：projects/lingxi-rag/raw/ 内 9 段原始录屏 MP4 + projects/lingxi-rag/tts/ 内 9 段成品 MP3 配音、SRT 字幕与 durations.json + video.config.mjs 镜头特效配置。
-本流程已实测：仅凭这些文件放进干净的 projects/lingxi-rag/ 目录（无需历史 work 缓存），AiEmcee 的 compose 会自动根据 durations.json 重建时间轴并渲染合成。
+## 第 3 步：编写新项目专属的分镜与旁白（参考样板，不照抄内容）
+把样板 projects/lingxi-rag 复制一份成新工程目录：<AiEmcee>/projects/<项目英文名>/（例如 <AiEmcee>/projects/my-product/），在其基础上改写三个文件：
+重要：新工程必须放在 <AiEmcee>/projects/<项目英文名>/ 这一层级下，因为 video.config.mjs 用相对路径 ../../scripts/lib/defaults.mjs 引入引擎模块，层级错了会报错！
+1. narration.json：按第 1、2 步提炼的内容写每个镜头的中文旁白，字段含 id、title、delivery、text。必须遵守：
+   - 每个分句用 [beat] 分隔，单句控制在 10~18 个汉字左右（否则右下角字幕折行断词）；
+   - 旁白讲“为什么有用、解决什么问题”，不要机械念按钮名字；每镜时长控制在 8~28 秒，总时长建议 1.5~3 分钟。
+2. video.config.mjs：沿用样板的音色语速（zh-CN-XiaoxiaoNeural，rate "+4%"、pauses sentence 0.22 / beat 0.28）、avatar（圆球头像 enabled: true）、sound（背景乐与音效）、timing 配置，以及 capture.viewport（width 1600, height 900）；把 baseUrl 改成用户给的运行浏览器地址，sequence 按新的镜头 id 和文案重点编写 lowerThird 标题与 focus 放大框初稿（放大框坐标在第 4 步录屏后根据实际界面再精修）。
+3. scenes.mjs：参考样板脚本里的辅助函数（如 makeClock / clk.until 绝对秒表、seedAuth 预写 token 免登录、快速光标滑入、涟漪反馈等），改写适配成当前项目的镜头动作函数。严格遵守下面的 8 条实战铁律。
 
-步骤：
-1. 按上面第三节完成仓库下载、AiEmcee 安装及目录放置（确保 raw/ 里 9 个 MP4 与 tts/ 里 28 个文件齐全）。
-2. 不重新配音、不重新录屏，直接执行合成（在 AiEmcee 根目录运行）：
-   - 快速出片测试（约 2~3 分钟）：node bin/aiemcee.mjs compose --project projects/lingxi-rag --fast
-   - 高清母版出片（更慢、体积更大）：node bin/aiemcee.mjs compose --project projects/lingxi-rag
-   - 若 ffmpeg 不在默认 PATH，先把本机 ffmpeg 的 bin 目录加到当前终端 PATH 再运行。
-3. 产出位置：<AiEmcee>/projects/lingxi-rag/out/lingxi-rag-full-demo.mp4（同名 jpg 为封面，review 目录有抽帧拼图）。
-4. 如果我要二创，按以下规则改完再重跑 compose：
-   - 改放大框位置/文案/出现时间、圆球情绪、下三分之一标题、背景音乐音量：改 video.config.mjs 里 sequence 对应镜头的 focus / lowerThird / avatar / sound 字段。
-   - 改画面局部：直接替换 raw/<镜头ID>.mp4 视频素材（镜头 ID 为 01-intro、02-login、03-kb、04-ask、05-cite、06-eval、07-debug、08-cost、09-model）。
-   - 改旁白文字并重新配音（需要 edge-tts 和联网）：改 narration.json 后运行 node bin/aiemcee.mjs narrate --project projects/lingxi-rag 更新 tts/ 与 durations.json，再跑 compose。注意：旁白变长时合成画面会自动拉伸适配，但若时长变化很大建议配合模式 3 重录画面。
-5. 验收标准（必须验证后汇报）：
-   - 输出文件存在；ffprobe 显示 duration 约 153.96 秒（误差 < 1 秒），width=1600, height=900。
-   - 用 ffmpeg 在 10s、60s、135s 各抽一帧 JPG 查看（或让我查看），确认画面不是黑屏且字幕可见。
+【8 条录屏铁律（样板踩坑实测总结，写 scenes.mjs 必须遵守）】
+1. 绝对时间卡点：动作时钟用 clk.until(sec) 对齐配音绝对秒数，不要在慢循环里累加 sleep，否则高负载下越播越偏。tts 时长通过读取 ./tts/durations.json 获取（路径相对新工程目录）。
+2. 中文输入与光标速度：高负载录屏下禁止慢速 pressSequentially 逐字打中文（会膨胀数秒导致错位），用 locator.fill() 一次性填入；光标移动用固定短耗时（约 0.21 秒、少量步进插值）完成，减少无意义往返。
+3. 复选框勾选：不要 force 点隐藏的 input 复选框（会双切换抵消），要点 label 内可见文字节点，点完读取 input.isChecked() 核验确实选中；若页面默认已选中某选项，不要重复点击取消它。
+4. 免登录与会话隔离：每个镜头独立浏览器上下文时，通过登录接口获取 token 预写 localStorage（参考样板 seedAuth，localStorage 键名以目标项目代码里的实际键名为准！读用户项目前端代码确认键名，不要照抄样板的 lingxi_auth_token_v1）。进入页面后等关键正文文本可见再操作，避免白屏闪烁。
+5. 危险动作保护：不要真的触发扣费评测/删除数据；弹窗演示打开看完点「取消」关闭。不要在演示过程中污染用户重要的正式数据。
+6. focus 放大框避让圆球与字幕：右下角圆球绑定字幕区，放大框缩放后若右边缘 > 960 像素且底边 > 750 像素，圆球和字幕会一起淡出消失！所有 focus 框务必控制归一化底边 y + h ≤ 0.73，不要用大框罩住右下角。
+7. 配音与录屏顺序：必须先 narrate 生成配音和 tts/durations.json，再按新时长跑 capture 录屏；改了 narration.json 文案后必须重新 narrate 并重新 capture。
+8. 单镜排错优先：全量录屏前先用 --only <镜头ID> 把容易出错的镜头单独跑通（确认弹窗出得来、坐标点得准），避免每次全量重录浪费十几分钟。
 
-## 模式 3：重录画面（原样重录灵犀 RAG，或给我的网站录同款）
-先问我 4 个问题（如果我要录灵犀原片且环境已在，只问缺少的项）：
-A. 要录哪个网站？目标网址 BASE_URL 是什么？（本仓库默认示例值已改为 http://127.0.0.1:8400，请按实际情况设置）
-B. 登录账号与密码是什么？（提醒我不要贴在公开群聊里，只在本地环境变量中使用）
-C. 想展示哪些模块/亮点？是否沿用现有 9 镜顺序（片头→登录→知识库→提问→引用溯源→质量评测→检索调试台→成本看板→模型权限）还是增删/换顺序？
-D. 是否保留中文女声（zh-CN-XiaoxiaoNeural）与右下角圆球头像？
+## 第 4 步：配音生成与画面录制
+在 AiEmcee 根目录执行（先确认 ffmpeg 在当前终端 PATH 中）：
+1. 自检：node bin/aiemcee.mjs doctor --project projects/<项目英文名> （缺 edge-tts 则 pip install edge-tts，征得用户同意）。
+2. 生成配音：node bin/aiemcee.mjs narrate --project projects/<项目英文名> （生成 tts/*.mp3、字幕与 tts/durations.json）。
+3. 单镜试录：对交互复杂的 1~2 个镜头先跑 node bin/aiemcee.mjs capture --project projects/<项目英文名> --only <镜头ID> 并用抽帧确认动作点中、弹窗正常。
+4. 全量录屏：node bin/aiemcee.mjs capture --project projects/<项目英文名> 。
+5. 根据录出的 raw/<镜头ID>.mp4 抽帧画面，精修 video.config.mjs 里 focus 放大框的 box 坐标 [x, y, w, h]（归一化 0~1）和 at / until 时间，让框正好框住正在讲的功能区域且不触发第 6 条避让规则。
 
-准备与安全纪律（重要）：
-- 录屏前确认目标网站已在浏览器稳定运行，尽量用生产/稳定模式（开发模式红屏报错会污染画面）。
-- 我提供的密码只通过环境变量传递：Windows 终端设置 LINGXI_USER、LINGXI_PASS、BASE_URL 三个环境变量（Bash 终端用 export LINGXI_USER=... LINGXI_PASS=... BASE_URL=...）。scenes.mjs 已设计成只从环境变量读 LINGXI_PASS（密码为空会主动报错提醒），绝不把密码写回仓库文件！
-- 若原样重录灵犀 RAG：确保目标实例已有「法律法规」知识库（含劳动合同法 PDF 等已解析文档）且库内问答能正常出结果；执行录屏时不要人工抢鼠标键盘。
-- 不要点任何不可恢复的「删除」「确认跑分扣费」等按钮；演示弹窗脚本里默认点「取消」关闭。录屏前先小步侦察（用浏览器截图确认按钮选择器对得上）。
+## 第 5 步：合成完整视频
+在 AiEmcee 根目录运行：
+node bin/aiemcee.mjs compose --project projects/<项目英文名> --fast
+（--fast 适合快速验收出片；确认画面满意后，去掉 --fast 再跑一次出高清母版。）
+输出文件：<AiEmcee>/projects/<项目英文名>/out/ 下（文件名以 video.config.mjs 的 output 字段为准）。
 
-原样重录命令（在 AiEmcee 根目录，先确保 tts/durations.json 与画面时长匹配；若重新 narrate 配音了必须重跑 capture）：
-1. 若文案未改、直接用现成配音：跳过 narrate。
-2. 若修改了文案：node bin/aiemcee.mjs narrate --project projects/lingxi-rag
-3. 录屏（全量或单镜调试）：node bin/aiemcee.mjs capture --project projects/lingxi-rag （单镜加 --only 06-eval）
-4. 合成：node bin/aiemcee.mjs compose --project projects/lingxi-rag
+## 第 6 步：质量验收与交付（必须实测，不能跑完就交差）
+1. 用 ffprobe 检查成片：确认 width=1600、height=900、视频流 h264、音频流 aac，音画时长差 < 0.1 秒。
+2. 从最终 MP4 中抽帧拼图检查（每镜至少抽 1~2 帧）：肉眼确认没有黑屏、弹窗有内容、字幕没有折行断词、右下角圆球和字幕全程正常显示（重点检查弹出 focus 放大框的时刻）。若发现错位或丢字幕，修好后只针对问题镜头重跑 capture --only 再 compose。
+3. 清理演示期间产生的临时测试数据（如测试会话，走应用接口正常清理，不要动数据库删表）。
+4. 向我交付：成片 MP4 的本地绝对路径、时长与大小、各章节对应的秒数时间点，以及是否需要我本地打开播放。
 
-如果是给我自己的新网站录同款（改写 scenes.mjs）：
-- 复制 projects/lingxi-rag 为新目录如 projects/my-app，按我的 4 个回答改写 narration.json、video.config.mjs 和 scenes.mjs 的选择器与网址路径；配音音色等参数可参考 docs/aiemcee-prompts/ 里的官方规范。
-- 改写镜头动作时必须遵守以下 8 条实测经验（这条片踩坑总结出来的铁律）：
-  1. 字幕与旁白：每个 [beat] 分句控制在 10~18 个汉字左右，长句不拆开会导致右下角字幕折行断词。
-  2. 动作时钟：用 scenes.mjs 里 makeClock() 的 clk.until(sec) 绝对秒表对齐配音时间点；不要在慢循环里累积相对 sleep，否则录屏高负载下动作会越来越滞后。
-  3. 输入与光标提速：录屏高负载时，不要对每个汉字用慢速 pressSequentially（中文打几秒会导致动作错位），用 locator.fill() 一次性填入中文；光标滑入用短耗时（约 0.21 秒、少量插值步）完成，再点 __cursorRipple 涟漪反馈。
-  4. 复选框点击：不要 force 点击隐藏的 input 复选框（会发生双切换抵消），要点击 label 内的文字节点，点完必须读取 input.isChecked() 核验状态符合预期。
-  5. 免登录与稳定性：每个镜头独立浏览器上下文时用接口获取 token 预写 localStorage（参考 scenes.mjs 的 seedAuth），进入页面后等关键正文文本可见再执行下一步，避免白屏或闪烁；若页面默认已选中某项，不要重复点击导致取消选中。
-  6. 放大框避让圆球与字幕：圆球绑定右下角字幕区。当放大框缩放后的右边缘 > 960 像素且底边缘 > 750 像素时会触发避让，导致圆球和字幕一起消失！所以 focus 框底边建议控制在归一化坐标 y + h ≤ 0.73，不要用大框罩住右下角。
-  7. 配音改动后：必须重跑 narrate 刷新 tts/durations.json 并重跑 capture，让镜头动作秒数按新配音长度对齐（timing.gap 等保持配置一致）。
-  8. 成片验收：compose 日志里的 cached/reused 计数不能当作画面正确的依据。一定要从最终 MP4 抽帧拼图人工检查（字幕不折行、弹窗有内容、不遮挡关键区域），并用 ffprobe 确认音画时长差 < 0.1 秒。
-
-# 五、通用行为约束
-- 严格遵守最小动作原则：不擅自修改用户已有代码仓库；不删除已有文件；任何 pip/npm 全局安装、环境变更或大规模清理前先询问我。
-- 不在聊天或日志里明文回显我的密码、GitHub 令牌。如需我提供令牌（例如我的网络必须私有克隆时），只在本进程环境变量里临时使用，不写入任何 .git/config 或配置文件。
-- 完成后给我一份简短交付清单：做了哪一步、产物的本地绝对路径、如何打开播放，以及没解决的问题（如有）。
+# 四、通用行为与安全约束
+- 最小改动原则：只在我指定的工作目录新建视频工程文件；未经我同意，绝不修改被录制项目的业务源码（如确实需要临时改配置才能跑通，必须先说明并征得同意，用完恢复）。
+- 账号密码与令牌只放在环境变量或 .env（须确认已被 gitignore），绝不写进 scenes.mjs / video.config.mjs 硬编码，绝不在聊天输出里完整回显。
+- 任何全局安装依赖、大文件下载（如 >500MB）前先告知我。
 ````
 
 ---
 
-## 补充说明（给人类看）
+## 附：人类补充手册链接
 
-- 本提示词对应的视频工程目录位于 `projects/lingxi-rag/`（直接对应 AiEmcee 的 `projects/lingxi-rag/`），素材齐全，模式 2 已经过本机实测（仅用仓库内素材重新合成出 153.96 秒、1600×900 成片，音画偏差约 0.003 秒）。
-- 若对方使用的是内网隔离电脑：需先人工把本仓库 ZIP 和 AiEmcee 压缩包拷入，再按 `PROMPT.md` 模式 1/2 在本地操作即可（模式 1 完全不依赖外网仓库以外的网络，模式 2 若已装好 AiEmcee 依赖也可离线合成）。
+更详细的环境说明、命令行解释和常见坑排查见仓库 `docs/USER_GUIDE.md`。`projects/lingxi-rag/` 是这条流水线真实产出 2 分 34 秒样片时的完整工程（新项目的 `scenes.mjs`、`video.config.mjs`、`narration.json` 都可以直接参照它的写法改）。
