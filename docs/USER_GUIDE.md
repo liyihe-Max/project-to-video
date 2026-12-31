@@ -7,8 +7,10 @@
 - **你需要提供**：
   1. **项目代码文件夹**：本地源码所在目录（AI 靠读代码摸清项目有哪些页面、菜单、按钮和亮点）。
   2. **项目运行的浏览器地址**：项目跑起来后的访问网址（例如 `http://localhost:5173` 或 `http://192.168.x.x:8400`）。
-  3. （视情况）**登录账号和密码**：如果网站需要登录才能看到核心功能，AI 会向你问账号密码。
+  3. （视情况）**登录配合（三选一）**：① 给 AI 测试账号密码（只放本机环境变量，全自动后台登录）；② 不想给密码就说「弹窗我自己登录」，AI 只弹一个全新的独立窗口让你亲手登录一次，登录态自动保存到本机 `auth-state.json`，后续全部后台免登录；③ 网站本身免登录则直接开跑。
 - **最终得到**：一条 MP4 演示视频文件（默认 1600×900），保存在本机 AiEmcee 目录下的 `projects/<你的项目名>/out/` 文件夹里。
+
+> **不占用你的鼠标和键盘**：整个录制过程在 AI 自己启动的后台独立浏览器里完成（默认无窗口模式），不会弹窗打扰你、也不会移动你的鼠标，录制期间你可以正常办公。视频里看到的鼠标移动和点击波纹是网页内演示动画，成片效果和真人操作一样。
 
 ## 二、最省事的使用方法
 
@@ -43,6 +45,12 @@ AI 会自动完成以下 6 步，不用你懂代码细节：
 
 ## 五、常见问题
 
+- **AI 录视频的时候我能继续用电脑吗？会被抢鼠标吗？**
+  可以，不会被抢鼠标。工具默认强制使用后台独立浏览器（AiEmcee `capture` 为无窗口模式 + 网页内虚拟光标），并在提示词里明令禁止使用系统鼠标控制（如 `pyautogui`、桌面截屏采集）去操作你的日常浏览器。你可以随意切换其他窗口办公。
+
+- **`auth-state.json`（登录态文件）安全吗？**
+  它里面保存的是登录后的 Cookie 和 localStorage 令牌，等同于已登录的通行证。**只保存在你自己电脑的工程目录里**，不要提交到 GitHub 或发给陌生人；过期后重新跑一次登录采集命令即可。
+
 - **为什么要同时给代码文件夹和网址？**
   光看运行网址只能看到当前一屏，不知道项目还有哪些深层菜单和隐藏功能；光看代码又不知道真实渲染出来按钮在哪、弹窗长什么样。两者结合，AI 才能既不漏掉亮点，又能准确点中页面元素。
 - **录出来的视频会不会乱点、破坏我的数据？**
@@ -67,4 +75,10 @@ node bin/aiemcee.mjs doctor --project projects/my-app
 node bin/aiemcee.mjs narrate --project projects/my-app
 node bin/aiemcee.mjs capture --project projects/my-app
 node bin/aiemcee.mjs compose --project projects/my-app --fast
+
+# 4.（可选）不方便把密码给 AI 时，采集一次登录态供后台无头录制复用：
+node /path/to/project-to-video/scripts/bg-session.mjs login --url http://localhost:5173/login --out projects/my-app/auth-state.json
+# 然后在 projects/my-app/scenes.mjs 每个镜头函数开头、跳转目标网址之前调用：
+#   import { applySavedAuth } from "/path/to/project-to-video/scripts/bg-session.mjs";
+#   await applySavedAuth(s.page.context(), "projects/my-app/auth-state.json 的绝对路径");
 ```
